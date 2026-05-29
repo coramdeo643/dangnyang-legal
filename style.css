@@ -1,0 +1,451 @@
+@import url('https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css');
+
+:root {
+  --bg-color: #FAF6EE;
+  --card-bg: #FFFFFF;
+  --text-main: #4A3525;
+  --text-sub: #6D5C50;
+  --text-muted: #9E8E81;
+  --primary-color: #FFC107;
+  --primary-light: #FFF9C4;
+  --primary-dark: #FF8F00;
+  --accent-color: #FF7043;
+  --accent-light: #FFEBEE;
+  --border-color: #E8E2D5;
+  --border-radius-lg: 20px;
+  --border-radius-md: 12px;
+  --border-radius-sm: 8px;
+  --font-family: 'NanumSquareRound', 'Nanum Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* 모바일 프레임 컨테이너 */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 30px rgba(74, 53, 37, 0.05);
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+}
+
+/* 상단 네비게이션 헤더 */
+.app-header {
+  position: sticky;
+  top: 0;
+  background-color: rgba(250, 246, 238, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+}
+
+.header-back {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.header-back svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+  text-align: center;
+  flex-grow: 1;
+}
+
+.header-right {
+  width: 32px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.header-home-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+}
+
+.header-home-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* 메인 콘텐츠 영역 */
+.app-content {
+  flex-grow: 1;
+  padding: 24px 20px 40px;
+  overflow-y: auto;
+}
+
+/* 카드 컴포넌트 */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 24px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(74, 53, 37, 0.02);
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--primary-color);
+}
+
+/* CSAE 경고 카드 */
+.alert-card {
+  background-color: var(--accent-light);
+  border: 2px dashed var(--accent-color);
+  border-radius: var(--border-radius-lg);
+  padding: 24px 20px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.alert-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--accent-color);
+}
+
+.alert-title {
+  color: var(--accent-color);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-title svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--accent-color);
+}
+
+.alert-content {
+  font-size: 14px;
+  color: #3E2723;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.alert-content strong {
+  color: #D32F2F;
+}
+
+/* 리스트 스타일 */
+.info-list {
+  list-style: none;
+}
+
+.info-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.info-list li::before {
+  content: '🐾';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 10px;
+}
+
+/* 서브 리스트 */
+.sub-info-list {
+  list-style: none;
+  padding-left: 16px;
+  margin-top: 6px;
+}
+
+.sub-info-list li {
+  position: relative;
+  padding-left: 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.sub-info-list li::before {
+  content: '-';
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* 연락처 박스 */
+.contact-box {
+  background-color: #FFFDF9;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.contact-box p {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.contact-emails {
+  list-style: none;
+}
+
+.contact-emails li {
+  font-size: 13px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-sub);
+}
+
+.contact-emails a {
+  color: var(--text-main);
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* 앵커 목차 네비게이션 */
+.toc-container {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.toc-title {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.toc-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.toc-list a {
+  font-size: 13px;
+  color: var(--text-sub);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toc-list a:hover {
+  color: var(--primary-dark);
+}
+
+/* 로고/스플래시 디자인 (index.html 용) */
+.splash-hero {
+  text-align: center;
+  padding: 40px 20px 24px;
+}
+
+.splash-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-main {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-main span.highlight {
+  color: var(--primary-color);
+  margin-left: 2px;
+}
+
+.logo-sub {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--primary-light);
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+.logo-mascot {
+  margin: 24px 0;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.logo-mascot svg {
+  width: 140px;
+  height: 140px;
+}
+
+/* 허브 페이지 버튼 */
+.hub-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.hub-btn {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(74, 53, 37, 0.02);
+}
+
+.hub-btn:active {
+  transform: scale(0.98);
+}
+
+.hub-btn-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.hub-btn-title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.hub-btn-desc {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.hub-btn-arrow {
+  width: 28px;
+  height: 28px;
+  background-color: var(--bg-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-btn-arrow svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--text-main);
+}
+
+/* 푸터 */
+.app-footer {
+  text-align: center;
+  padding: 24px 20px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* 스크롤 탑 버튼 */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: calc(50% - 220px);
+  width: 44px;
+  height: 44px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  z-index: 99;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 480px) {
+  .scroll-top-btn {
+    right: 20px;
+  }
+}
